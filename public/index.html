@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Translator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-language"></i> AI Translator</h1>
+            <p>Powered by Google Gemini</p>
+        </header>
+
+        <main>
+            <div class="translator-card">
+                <div class="language-selector">
+                    <div class="language-group">
+                        <label for="sourceLanguage">From:</label>
+                        <select id="sourceLanguage">
+                            <option value="English">English</option>
+                            <option value="Spanish">Spanish</option>
+                            <option value="French">French</option>
+                            <option value="German">German</option>
+                            <option value="Italian">Italian</option>
+                            <option value="Portuguese">Portuguese</option>
+                            <option value="Russian">Russian</option>
+                            <option value="Japanese">Japanese</option>
+                            <option value="Korean">Korean</option>
+                            <option value="Chinese">Chinese</option>
+                            <option value="Arabic">Arabic</option>
+                            <option value="Hindi">Hindi</option>
+                            <option value="Urdu">Urdu</option>
+                        </select>
+                    </div>
+
+                    <button id="swapLanguages" class="swap-btn">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+
+                    <div class="language-group">
+                        <label for="targetLanguage">To:</label>
+                        <select id="targetLanguage">
+                            <option value="Spanish">Spanish</option>
+                            <option value="English">English</option>
+                            <option value="French">French</option>
+                            <option value="German">German</option>
+                            <option value="Italian">Italian</option>
+                            <option value="Portuguese">Portuguese</option>
+                            <option value="Russian">Russian</option>
+                            <option value="Japanese">Japanese</option>
+                            <option value="Korean">Korean</option>
+                            <option value="Chinese">Chinese</option>
+                            <option value="Arabic">Arabic</option>
+                            <option value="Hindi">Hindi</option>
+                            <option value="Urdu">Urdu</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="translation-area">
+                    <div class="input-section">
+                        <textarea 
+                            id="sourceText" 
+                            placeholder="Enter text to translate..."
+                            rows="6"
+                        ></textarea>
+                        <div class="text-controls">
+                            <button id="clearInput" class="control-btn">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                            <span id="charCount">0 characters</span>
+                        </div>
+                    </div>
+
+                    <div class="translate-btn-container">
+                        <button id="translateBtn" class="translate-btn">
+                            <i class="fas fa-arrow-right"></i>
+                            Translate
+                        </button>
+                    </div>
+
+                    <div class="output-section">
+                        <textarea 
+                            id="translatedText" 
+                            placeholder="Translation will appear here..."
+                            rows="6"
+                            readonly
+                        ></textarea>
+                        <div class="text-controls">
+                            <button id="copyTranslation" class="control-btn">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                            <button id="speakTranslation" class="control-btn">
+                                <i class="fas fa-volume-up"></i> Speak
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="loadingIndicator" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Translating...</p>
+                </div>
+
+                <div id="errorMessage" class="error-message hidden">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span id="errorText"></span>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 AI Translator. Built with LangChain & Google Gemini</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html> 
